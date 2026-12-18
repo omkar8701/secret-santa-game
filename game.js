@@ -123,26 +123,16 @@
       ctx.fillStyle = col; ctx.fill();
       ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 3; ctx.stroke();
 
-      // booked / unavailable: dim overlay with diagonal stripes (still clearly readable)
-      if (p.booked) {
-        ctx.save(); ctx.clip();
-        ctx.fillStyle = 'rgba(0,0,0,.38)'; ctx.fillRect(-R, -R, R * 2, R * 2);
-        ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 7;
-        for (let k = -R * 2; k < R * 2; k += 22) { ctx.beginPath(); ctx.moveTo(k, -R); ctx.lineTo(k + R * 2, R); ctx.stroke(); }
-        ctx.restore();
-      }
-
       // label
       ctx.save();
       ctx.rotate(a0 + seg / 2);
       ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
       const fs = Math.max(26, Math.min(58, Math.floor(R * 0.115 * (8 / Math.max(n, 6)) * 1.15)));
       ctx.font = `700 ${fs}px Poppins, system-ui, sans-serif`;
-      ctx.fillStyle = p.booked ? 'rgba(255,255,255,.7)' : (TEXT_ON[col] || '#fff');
+      ctx.fillStyle = TEXT_ON[col] || '#fff';
       ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 5;
       let label = p.name + (p.id === state.me.id ? ' ⭐' : '');
       ctx.fillText(label, R - 40, 0);
-      if (p.booked) { ctx.shadowBlur = 0; ctx.font = `${fs * .8}px sans-serif`; ctx.textAlign = 'left'; ctx.fillText('🔒', R * 0.3, 0); }
       ctx.restore();
     }
     // inner hub
